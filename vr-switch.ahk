@@ -73,6 +73,9 @@ if (svvExe != "") {
         RunWait, "%svvExe%" /SetDefault "%vrInId%" 2,, Hide
     }
     changedAudioByScript := (vrOutId != "" || vrInId != "")
+
+    if (changedAudioByScript)
+        RestartEarTrumpet()
 }
 
 if (!debugMode) {
@@ -128,6 +131,8 @@ if (changedAudioByScript && svvExe != "") {
     if (origInCom != "")
         RunWait, "%svvExe%" /SetDefault "%origInCom%" 2,, Hide
 
+    RestartEarTrumpet()
+
     if (debugMode) {
         afterState := GetAudioDefaultsAndTargets(svvExe)
         MsgBox, 64, VR Audio Debug (Restored), % "Attempted Restore:`n"
@@ -165,6 +170,29 @@ Build:
     ExitApp
 
 ; ================= HELPER FUNCTIONS =================
+IsEarTrumpetInstalled() {
+    root := "Software\Classes\Local Settings\Software\Microsoft\Windows\CurrentVersion\AppModel\Repository\Packages"
+    Loop, Reg, HKCU\%root%, K
+    {
+        if (InStr(A_LoopRegName, "40459File-New-Project.EarTrumpet_") = 1)
+            return true
+    }
+    return false
+}
+
+RestartEarTrumpet() {
+    Process, Exist, EarTrumpet.exe
+    if (!ErrorLevel)
+        return
+
+    if (!IsEarTrumpetInstalled())
+        return
+
+    Process, Close, EarTrumpet.exe
+    Sleep, 200
+    Run, explorer.exe shell:AppsFolder\40459File-New-Project.EarTrumpet_1sdd7yawvg6ne!EarTrumpet,, Hide
+}
+
 FindSoundVolumeView() {
     candidates := [ "C:\tools\NirLauncher\NirSoft\SoundVolumeView.exe"
                 , "C:\tools\soundvolumeview\SoundVolumeView.exe"

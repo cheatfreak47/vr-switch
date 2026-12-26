@@ -10,7 +10,7 @@ AutoHotkey v1 wrapper for SteamVR on Windows. Sets up your desktop before launch
 
 ## What it does
 
-- Audio (if `SoundVolumeView.exe` is present): saves current output and communications defaults, switches to `Steam Streaming Speakers` and `Steam Streaming Microphone`, and restores them on exit.
+- Audio (if `SoundVolumeView.exe` is present): saves current output and communications defaults, switches to `Steam Streaming Speakers` and `Steam Streaming Microphone`, and restores them on exit. Anytime switches happen, it also restarts [EarTrumpet](https://eartrumpet.app/), if installed.
 - HDR: checks if HDR is enabled and sends `Win + Alt + B` to turn it off (normal mode only).
 - Taskbar: disables auto-hide for the session (normal mode only).
 - Process wait: runs your command, waits up to 30s for `vrmonitor.exe`, then blocks until both `vrmonitor.exe` and `vrserver.exe` exit.
